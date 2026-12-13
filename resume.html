@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aravindhan Kirubakaran — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #111111;
+      --ink-secondary: #2c2c2c;
+      --muted: #4a4a4a;
+      --rule: #111111;
+      --subtle-rule: #d6d6d6;
+      --bg-screen: #e9ecef;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg-screen);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.3;
+      font-size: 9pt;
+    }
+
+    /* Screen-only action bar */
+    .toolbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+      background: rgba(17, 17, 17, 0.92);
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(8px);
+    }
+
+    .toolbar a,
+    .toolbar button {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #ffffff;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toolbar button.primary {
+      background: #ffffff;
+      color: #111111;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .toolbar a:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .toolbar button.primary:hover {
+      background: #f0f0f0;
+    }
+
+    /* A4 Sheet with thin border margins */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      background: #ffffff;
+      padding: 8.5mm 10.5mm 8mm 10.5mm;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Header matching reference */
+    .header {
+      text-align: center;
+      padding-bottom: 6px;
+      border-bottom: 1.8px solid var(--rule);
+      margin-bottom: 7px;
+    }
+
+    .name {
+      font-size: 20pt;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.12;
+      margin-bottom: 3px;
+    }
+
+    .headline {
+      font-size: 9.8pt;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 3px;
+    }
+
+    .contact-row {
+      font-size: 8.3pt;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 4px 7px;
+      line-height: 1.3;
+    }
+
+    .contact-row .sep {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .contact-row a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 6.5px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      color: var(--ink);
+      margin-bottom: 3.5px;
+      line-height: 1.2;
+    }
+
+    /* Bullet lists */
+    ul.bullets {
+      list-style: disc;
+      padding-left: 14px;
+      margin: 0;
+    }
+
+    ul.bullets li {
+      font-size: 8.5pt;
+      color: var(--ink-secondary);
+      line-height: 1.29;
+      margin-bottom: 1.8px;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills block (dense comma-separated like reference) */
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2px;
+      font-size: 8.45pt;
+      color: var(--ink-secondary);
+      line-height: 1.28;
+    }
+
+    .skills-label {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Experience / Project / Education items */
+    .entry {
+      margin-bottom: 5.5px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .entry-role {
+      font-size: 8.9pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-tech {
+      font-size: 8.1pt;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .entry-date {
+      font-size: 8.2pt;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5px;
+    }
+
+    .entry-sub {
+      font-size: 8.4pt;
+      color: var(--ink-secondary);
+      margin-top: 0.5px;
+      margin-bottom: 2.5px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .entry-org {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .entry-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      color: var(--ink-secondary);
+    }
+
+    .icon {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      vertical-align: -1px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* Compact 2-column education grid for HSC/SSLC or stacked clean rows */
+    .edu-entry {
+      margin-bottom: 3.5px;
+    }
+
+    .edu-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-compact-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 3.5px;
+    }
+
+    .two-col-bottom {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 14px;
+    }
+
+    .meta-line {
+      font-size: 8.4pt;
+      color: var(--ink-secondary);
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .meta-line:last-child {
+      margin-bottom: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        padding: 8.5mm 10.5mm 8mm 10.5mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">← Portfolio</a>
+    <button class="primary" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <main class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <h1 class="name">ARAVINDHAN KIRUBAKARAN</h1>
+      <div class="headline">
+        Administrative, Technical &amp; Marketing Head &nbsp;|&nbsp; Administration • Networking • Marketing • Event Management
+      </div>
+      <div class="contact-row">
+        <span>aravindmsd0730@gmail.com</span>
+        <span class="sep">•</span>
+        <span>+91 9443762453</span>
+        <span class="sep">•</span>
+        <span>Thiruchitrambalam Kootroad, Villupuram District, Tamil Nadu</span>
+      </div>
+      <div class="contact-row" style="margin-top: 1.5px;">
+        <span>LinkedIn: Add link</span>
+        <span class="sep">•</span>
+        <span>GitHub: Add link</span>
+        <span class="sep">•</span>
+        <span>Portfolio: Add link</span>
+      </div>
+    </header>
+
+    <!-- SUMMARY -->
+    <section class="section">
+      <h2 class="section-title">Summary</h2>
+      <ul class="bullets">
+        <li>Administrative, technical, and marketing operations professional with hands-on experience leading college operations, ERP activities, networking coordination, marketing initiatives, vendor communication, and event management.</li>
+        <li>Holds a Bachelor of Computer Applications (BCA) and is currently pursuing a Master of Computer Applications (MCA), pairing technical proficiency in Python, C++, networking, and cybersecurity with strong operational leadership.</li>
+        <li>Former District Coordinator at World Vision India, leading a two-member fundraising team to meet assigned targets for child-focused programs; brings proven communication, coordination, problem-solving, and multitasking abilities across education and nonprofit settings.</li>
+      </ul>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div><span class="skills-label">Core Skills:</span> Administrative &amp; ERP Operations, Networking &amp; Technical Coordination, Marketing &amp; Social Media Management, College Event Planning &amp; Coordination, Fundraising &amp; Target Management, Team Leadership &amp; Supervision, Vendor &amp; Stakeholder Communication, Poster Design &amp; Promotions, Problem-Solving &amp; Decision-Making, Time Management &amp; Multitasking</div>
+        <div><span class="skills-label">Technical Skills:</span> Networking, Cybersecurity Fundamentals, Python, C++, ERP Operations, Social Media Management, Poster Design</div>
+        <div><span class="skills-label">Strengths:</span> Communication | Team Leadership | Coordination | Problem-Solving | Decision-Making | Time Management | Multitasking</div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section class="section">
+      <h2 class="section-title">Work Experience</h2>
+
+      <div class="entry">
+        <div class="entry-top">
+          <div class="entry-role">Administrative, Technical and Marketing Head</div>
+          <div class="entry-date">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1v1.5H3.5A1.5 1.5 0 0 0 2 4v9.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V4a1.5 1.5 0 0 0-1.5-1.5H11V1H9.5v1.5h-3V1H5zm-1.5 5h9v7.5h-9V6z"/></svg>
+            June 2025 – Present
+          </div>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-org">VRS College of Engineering and Technology</span>
+          <span class="entry-loc">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5A4.5 4.5 0 0 0 3.5 6c0 3.25 4.5 8.5 4.5 8.5s4.5-5.25 4.5-8.5A4.5 4.5 0 0 0 8 1.5zm0 6.2A1.7 1.7 0 1 1 8 4.3a1.7 1.7 0 0 1 0 3.4z"/></svg>
+            Arasur, Villupuram District
+          </span>
+        </div>
+        <ul class="bullets">
+          <li>Lead administrative, technical, and marketing activities across the college to ensure smooth day-to-day operations.</li>
+          <li>Oversee ERP-related operations and coordinate administrative requirements across departments.</li>
+          <li>Coordinate campus networking and technical infrastructure requirements.</li>
+          <li>Manage social media channels and design promotional posters for college initiatives, admissions, and campaigns.</li>
+          <li>Plan and organize college events, coordinating seamlessly with students, faculty, staff, and external vendors.</li>
+          <li>Act as a primary communication contact for vendors and other external stakeholders.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <div class="entry-role">District Coordinator</div>
+          <div class="entry-date">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1v1.5H3.5A1.5 1.5 0 0 0 2 4v9.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V4a1.5 1.5 0 0 0-1.5-1.5H11V1H9.5v1.5h-3V1H5zm-1.5 5h9v7.5h-9V6z"/></svg>
+            October 2024 – March 2025
+          </div>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-org">World Vision India</span>
+        </div>
+        <ul class="bullets">
+          <li>Led a two-member team in fundraising activities and guided team members toward assigned district targets.</li>
+          <li>Coordinated fundraising campaigns supporting child-focused welfare and development programs.</li>
+          <li>Monitored daily team progress, supported field coordination, and completed the assigned fundraising target prior to resigning.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TECHNICAL PROJECTS -->
+    <section class="section">
+      <h2 class="section-title">Technical Projects</h2>
+
+      <div class="entry">
+        <div class="entry-top">
+          <div class="entry-role">APK Malware Detection System <span class="entry-tech">— Python, Flask, Static APK Analysis, Gemini AI, HTML/CSS</span></div>
+        </div>
+        <ul class="bullets">
+          <li>Developed a cybersecurity web application that inspects uploaded Android .apk packages via static analysis, extracting manifest permissions, structural features, and risk indicators against learned benign/malicious signature datasets.</li>
+          <li>Integrated AI-assisted threat classification and an interactive web dashboard to generate clear malware risk scores and suspicious-permission reports.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <div class="entry-role">Classroom Attendance Management System <span class="entry-tech">— Python, Tkinter, Pandas, OpenPyXL, tkcalendar</span></div>
+        </div>
+        <ul class="bullets">
+          <li>Built a desktop college administration application featuring an interactive classroom seating-grid view for one-click attendance toggling, bulk present/absent marking, and instant student search.</li>
+          <li>Implemented calendar-based attendance tracking and automated Excel report exports with Pandas and OpenPyXL to streamline institutional record-keeping.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+
+      <div class="edu-entry">
+        <div class="entry-top">
+          <div class="entry-role">Master of Computer Applications (MCA) <span class="entry-tech">— Currently Pursuing</span></div>
+          <div class="entry-date">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1v1.5H3.5A1.5 1.5 0 0 0 2 4v9.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V4a1.5 1.5 0 0 0-1.5-1.5H11V1H9.5v1.5h-3V1H5zm-1.5 5h9v7.5h-9V6z"/></svg>
+            2026 – 2028
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="entry-top">
+          <div class="entry-role">Bachelor of Computer Applications (BCA) <span class="entry-tech">— CGPA: 7.64 / 10 | First Class</span></div>
+          <div class="entry-date">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1v1.5H3.5A1.5 1.5 0 0 0 2 4v9.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V4a1.5 1.5 0 0 0-1.5-1.5H11V1H9.5v1.5h-3V1H5zm-1.5 5h9v7.5h-9V6z"/></svg>
+            2025
+          </div>
+        </div>
+        <div class="entry-sub" style="margin-bottom: 0;">
+          <span class="entry-org">Sri Manakula Vinayagar Engineering College</span>
+        </div>
+      </div>
+
+      <div class="edu-compact-row">
+        <div>
+          <div class="entry-role" style="font-size: 8.5pt;">Higher Secondary Certificate (HSC) <span class="entry-tech">— Score: 65%</span></div>
+          <div class="entry-sub" style="margin-bottom: 0; font-size: 8.2pt;">TAS English Higher Secondary School</div>
+        </div>
+        <div>
+          <div class="entry-role" style="font-size: 8.5pt;">Secondary School Leaving Certificate (SSLC) <span class="entry-tech">— Score: 94%</span></div>
+          <div class="entry-sub" style="margin-bottom: 0; font-size: 8.2pt;">TAS English Higher Secondary School</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP & VOLUNTEERING -->
+    <section class="section">
+      <h2 class="section-title">Leadership &amp; Volunteering</h2>
+      <div class="entry">
+        <div class="entry-top">
+          <div class="entry-role">President <span class="entry-tech">— Member since 2025</span></div>
+          <div class="entry-date">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1v1.5H3.5A1.5 1.5 0 0 0 2 4v9.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V4a1.5 1.5 0 0 0-1.5-1.5H11V1H9.5v1.5h-3V1H5zm-1.5 5h9v7.5h-9V6z"/></svg>
+            2026 – 2027
+          </div>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-org">LEO Club International</span>
+        </div>
+        <ul class="bullets">
+          <li>Lead club activities and coordinate member participation across community initiatives.</li>
+          <li>Participate in volunteering initiatives, including tree-planting activities.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS + ADDITIONAL INFO -->
+    <div class="two-col-bottom">
+      <section class="section">
+        <h2 class="section-title">Certifications &amp; Academic Activities</h2>
+        <ul class="bullets">
+          <li>Participated in a Cybersecurity Program at New Horizon Engineering College, Bengaluru.</li>
+          <li>Received a certificate for paper presentation at Mepco Schlenk Engineering College.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Additional &amp; Languages</h2>
+        <div class="meta-line"><strong>Additional Experience:</strong> Supported camera-assistant activities with the Chennai Film Actor Association.</div>
+        <div class="meta-line"><strong>Languages:</strong> Tamil (Fluent) • English (Working proficiency) • Hindi (Basic conversational ability)</div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
